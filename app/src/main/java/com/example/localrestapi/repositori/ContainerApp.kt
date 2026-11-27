@@ -14,7 +14,7 @@ interface ContainerApp {
     val repositoryDataSiswa : RepositoryDataSiswa
 }
 
-class DefaultContainerApp : ContainerApp {
+class DefaultContainerApp : ContainerApp{
     private val baseurl = "http://10.0.2.2/umyTI/"
 
 //    val logging = HttpLoggingInterceptor().apply {
@@ -24,4 +24,15 @@ class DefaultContainerApp : ContainerApp {
 //        .addInterceptor(logging)
 //        .build()
 
-}
+    private val retrofit: Retrofit = Retrofit.Builder()
+        .baseUrl(baseurl)
+        .addConverterFactory(
+            Json {
+                ignoreUnknownKeys = true
+                prettyPrint = true
+                isLenient = true
+            }.asConverterFactory("application/json".toMediaType())
+        )
+//        .client(klien)
+        .build()
+
