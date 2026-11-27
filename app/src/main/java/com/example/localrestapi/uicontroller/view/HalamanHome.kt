@@ -123,3 +123,10 @@ fun LoadingScreen(modifier: Modifier = Modifier) {
         contentDescription = stringResource(R.string.loading),
     )
 }
+
+@Composable
+fun ErrorScreen(
+    modifier: Modifier = Modifier,
+    message: String = stringResource(R.string.gagal),
+    retryAction: () -> Unit = {},
+) 
