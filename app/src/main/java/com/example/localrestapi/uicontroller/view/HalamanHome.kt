@@ -88,3 +88,11 @@ fun HomeScreen(
         )
     }
 }
+
+@Composable
+fun HomeBody(
+    statusUiSiswa: StatusUiSiswa,
+    modifier: Modifier = Modifier,
+    onSiswaClick: (Int) -> Unit = {},
+    retryAction: () -> Unit = {},
+)
