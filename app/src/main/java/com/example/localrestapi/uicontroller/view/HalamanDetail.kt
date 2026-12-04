@@ -115,5 +115,13 @@ private fun BodyDetailSiswa(
                     siswa = statusUIDetail.satusiswa,
                     modifier = Modifier.fillMaxWidth()
                 )
+
+                OutlinedButton(
+                    onClick = { deleteConfirmationRequired = true },
+                    shape = MaterialTheme.shapes.small,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
             }
         }
