@@ -174,3 +174,14 @@ fun DetailDataSiswa(
                     horizontal = dimensionResource(R.dimen.padding_medium)
                 )
             )
+
+            BarisDetailData(
+                labelResID = R.string.telpon,
+                itemDetail = siswa.telpon,
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(R.dimen.padding_medium)
+                )
+            )
+        }
+    }
+}
