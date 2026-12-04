@@ -20,3 +20,14 @@ class EditViewModel(
 
     private val idSiswa: Int =
         checkNotNull(savedStateHandle[DestinasiEdit.itemIdArg])
+
+    init {
+        viewModelScope.launch {
+            try {
+                uiStateSiswa = repositoryDataSiswa.getSatuSiswa(idSiswa)
+                    .toUiStateSiswa(isEntryValid = true)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
