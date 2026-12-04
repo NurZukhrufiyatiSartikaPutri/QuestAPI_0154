@@ -44,3 +44,25 @@ class EditViewModel(
             nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
         }
     }
+
+    suspend fun editSatuSiswa() {
+        val detailSiswa = uiStateSiswa.detailSiswa
+
+        if (validasiInput(detailSiswa)) {
+            try {
+                val response = repositoryDataSiswa.editSatuSiswa(
+                    idSiswa,
+                    detailSiswa.toDataSiswa()
+                )
+
+                if (response.isSuccessful) {
+                    println("Update Sukses : ${response.message()}")
+                } else {
+                    println("Update Error : ${response.code()} ${response.errorBody()?.string()}")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+}
