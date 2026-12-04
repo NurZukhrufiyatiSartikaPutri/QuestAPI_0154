@@ -104,4 +104,16 @@ private fun BodyDetailSiswa(
         verticalArrangement = Arrangement.spacedBy(
             dimensionResource(R.dimen.padding_medium)
         )
-    ) 
+    ) {
+        var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+
+        when (statusUIDetail) {
+            is StatusUIDetail.Loading -> LoadingScreen(modifier = Modifier.fillMaxWidth())
+            is StatusUIDetail.Error -> ErrorScreen(modifier = Modifier.fillMaxWidth())
+            is StatusUIDetail.Success -> {
+                DetailDataSiswa(
+                    siswa = statusUIDetail.satusiswa,
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        }
