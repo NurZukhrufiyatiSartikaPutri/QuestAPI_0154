@@ -3,15 +3,25 @@ package com.example.localrestapi.uicontroller.route
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.localrestapi.uicontroller.view.DetailSiswaScreen
+import com.example.localrestapi.uicontroller.view.EditSiswaScreen
+import com.example.localrestapi.uicontroller.view.EntrySiswaScreen
+import com.example.localrestapi.uicontroller.view.HomeScreen
+
 @Composable
 fun DataSiswaApp(
     navController: NavHostController = rememberNavController(),
     modifier: Modifier
 ) {
-    HostNavigasi(navController = navController)
+    HostNavigasi(
+        navController = navController,
+        modifier = modifier
+    )
 }
 
 @Composable
@@ -22,13 +32,16 @@ fun HostNavigasi(
     NavHost(
         navController = navController,
         startDestination = DestinasiHome.route,
-        modifier = Modifier
+        modifier = modifier
     ) {
         composable(DestinasiHome.route) {
             HomeScreen(
                 navigateToItemEntry = {
                     navController.navigate(DestinasiEntry.route)
                 },
+                navigateToItemUpdate = { idSiswa ->
+                    navController.navigate("${DestinasiDetail.route}/$idSiswa")
+                }
             )
         }
 
@@ -39,5 +52,21 @@ fun HostNavigasi(
                 }
             )
         }
-    }
-}
+
+        composable(
+            route = DestinasiDetail.routeWithArgs,
+            arguments = listOf(
+                navArgument(DestinasiDetail.itemIdArg) {
+                    type = NavType.IntType
+                }
+            )
+        ) {
+            DetailSiswaScreen(
+                navigateToEditItem = { idSiswa ->
+                    navController.navigate("${DestinasiEdit.route}/$idSiswa")
+                },
+                navigateBack = {
+                    navController.navigate(DestinasiHome.route)
+                }
+            )
+        }
