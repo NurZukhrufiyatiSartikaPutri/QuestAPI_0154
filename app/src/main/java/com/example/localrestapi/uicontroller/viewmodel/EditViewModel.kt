@@ -38,3 +38,9 @@ class EditViewModel(
             isEntryValid = validasiInput(detailSiswa)
         )
     }
+
+    private fun validasiInput(detailSiswa: DetailSiswa): Boolean {
+        return with(detailSiswa) {
+            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
+        }
+    }
