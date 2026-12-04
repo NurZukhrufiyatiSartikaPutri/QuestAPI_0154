@@ -1,4 +1,3 @@
-
 package com.example.localrestapi
 
 import android.os.Bundle
@@ -17,13 +16,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            LocalRestAPITheme {
-                Scaffold(
-                    modifier = Modifier.fillMaxSize()
-                ) { innerPadding ->
-                    DataSiswaApp(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+            LocalRestAPITheme{
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    DataSiswaApp(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
